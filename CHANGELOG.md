@@ -4,6 +4,22 @@ All notable changes to this skill are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-07
+
+### Fixed
+
+- A chat-only design is now an explicit failed run: the top stop rule says the
+  four bundle files must exist on disk, in every mode including quick.
+- The routing snippet is imperative: guided-system-design MUST run before Stripe,
+  Supabase, Vercel or Go skills for a design request. The verification run showed
+  skill selection is probabilistic; the routing line is the lever that works.
+
+### Known
+
+- A verification run of clone and billing regressed for harness reasons, not rule
+  reasons: clone answered in chat without writing files, billing loaded a Stripe
+  planner. Both are addressed above and need one re-run to confirm.
+
 ## [1.3.0] - 2026-12-07
 
 ### Fixed

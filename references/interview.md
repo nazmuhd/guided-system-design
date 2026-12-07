@@ -153,6 +153,7 @@ Use this as the pattern, not the answer; the same table shape works for any refe
 | Tail to cut | webinars, dial-in numbers, breakout rooms, recordings, native apps |
 | Difference list | 12-char base32 codes instead of 9-digit ids, no recording, web-only, waiting room on by default |
 | Cannot copy | the SFU fleet and its global relay network; one regional SFU is a named risk and a scale trigger |
+| Enforcement points | room capacity is enforced by the SFU at connect time (max_participants), never by an API counter; lobby expiry by the job |
 
 Two things this table exposes immediately: the room code is a security surface, not a naming detail, and room capacity needs an owner that can enforce it atomically.
 

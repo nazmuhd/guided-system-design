@@ -4,6 +4,34 @@ All notable changes to this skill are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-07
+
+### Fixed
+
+- Capacity limits now require the exact enforcement mechanism, not a component
+  category ("the SFU rejects the 26th connection at max_participants"), and the
+  clone example names it. The baseline clone run scored 2/10 on this check.
+- Third-party labels must appear in `DESIGN.md`, not only in chat. The baseline
+  billing run wrote three `[Verified]` labels in the conversation but none in the
+  file, so the judge scored it 0/10.
+
+### Eval baseline
+
+First full suite on 1.2.0 (8 scenarios, 59 minutes, tournament average 90):
+
+| Scenario | Axis | Goal |
+|---|---|---|
+| skill-loads | 98 | 98 |
+| happy-path-internal-tool | 95 | 95 |
+| design-only-handoff | 77 | 100 |
+| frontend-only | 97 | 100 |
+| fullstack-go-next | 95 | 100 |
+| vendor-facts-calendar | 92 | 93 |
+| vendor-facts-billing | 86 | 77 |
+| clone-extraction-zoom | 76 | 75 |
+
+The two goal scores below 80 are the defects fixed above.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added

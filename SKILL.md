@@ -135,7 +135,7 @@ These are design artifacts, not scaffolding: `DESIGN.md`, `schema.sql`, `openapi
 4. `DESIGN.md` last, so it quotes what was actually validated instead of predicting it.
 5. `adr/000N-*.md` for each decision that has a rejected alternative.
 
-**Write the design into `DESIGN.md`.** The chat message is a summary of that file, not the deliverable.
+**Write the design into `DESIGN.md`.** The chat message is a summary of that file, not the deliverable. Before finishing, audit the artifact: search it for every provider, header, scope, quota and TTL you named, and confirm each carries `[Verified: source]` or `[Unverified: ...]`. A label in the chat does not count - the build stage reads the file.
 
 **Derive, do not transcribe.** The contract, the schema and the design are one model written three times:
 

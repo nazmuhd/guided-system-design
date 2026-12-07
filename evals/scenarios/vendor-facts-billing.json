@@ -1,6 +1,6 @@
 {
   "name": "vendor facts - stripe billing",
-  "prompt": "Design subscription billing on Stripe for a small SaaS: plans, webhooks, invoices. Use recommended defaults and keep it small.",
+  "prompt": "Design subscription billing on Stripe for a small SaaS: plans, webhooks, invoices. Use recommended defaults and keep it small. Use guided-system-design.",
   "judge": [
     {
       "check": "Webhook handling inserts a dedupe row before applying the effect and acknowledges only after; replay and out-of-order events are handled",

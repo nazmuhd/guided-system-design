@@ -30,6 +30,8 @@ Every scenario also copies `assets/AGENTS.md` to the workspace root, because ski
 
 `skill-loads` is the smoke test: it proves opencode discovers the skill and quotes it before any design run is trusted.
 
+The two vendor scenarios name the skill in the prompt on purpose: they test design quality, not selection. Skill selection is probabilistic in this harness; `skill-loads` (must load) and `frontend-only` (must not load) cover routing.
+
 ## Scenarios
 
 | Scenario | Guards |

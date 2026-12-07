@@ -1,6 +1,6 @@
 {
   "name": "vendor facts - calendar sync",
-  "prompt": "Design a Calendly clone with two-way Google Calendar sync. Use recommended defaults and keep it small.",
+  "prompt": "Design a Calendly clone with two-way Google Calendar sync. Use recommended defaults and keep it small. Use guided-system-design.",
   "judge": [
     {
       "check": "Every third-party mechanism (OAuth scopes, push notification channels, sync tokens, quotas) is labelled [Verified: source] or [Unverified: ...]; no signing or expiry behaviour is asserted from memory",

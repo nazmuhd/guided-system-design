@@ -1,0 +1,61 @@
+# Guardrails reference
+
+Open when: writing the blueprint (baseline) and before delivering (audits).
+
+## Non-Negotiable Baseline
+
+### Security (always include, never a menu choice)
+
+- Authentication plus **server-side authorization** on every request; deny by default.
+- Parameterized queries and input validation at the boundary.
+- Secrets in a manager, never in code; TLS everywhere.
+- Least-privilege database roles and API keys.
+- Rate limits and abuse protection on public endpoints.
+- Audit log for sensitive actions.
+- Encrypted backups and a tested restore.
+- Dependency and secret scanning in CI.
+- Tenant or role isolation enforced in the data layer, with one named enforcement point per shared database (repository guard, or RLS as an explicit recorded decision), not only in the API.
+- PII minimized, separated from operational data, with a delete/export path.
+
+### Day-1 Conventions (always specify)
+
+- ID strategy (ULID/UUIDv7 vs. serial), with tenant-scoped keys when multi-tenant.
+- Timestamps in UTC; `timestamptz` in Postgres.
+- Money as integer minor units, never floats; an append-only ledger only if you hold balances or pay out.
+- Idempotency keys on writes and webhooks.
+- Transactional outbox for events; never dual-write database and queue.
+- Standard error envelope, cursor pagination, request IDs, API versioning.
+- Expand/contract migrations, feature flags, rollback plan.
+- Split stack (API + SPA): two deployables; prefer same-origin via a reverse proxy so cookie auth works, otherwise plan an explicit CORS allowlist. Keep the API base URL in frontend env config.
+- Auth: prefer server-side sessions in HttpOnly cookies (or a BFF); OAuth uses Authorization Code + PKCE; never store tokens in `localStorage`. Decide session vs JWT at design time, not the hashing or token-validation details.
+- Implementation details: name only what the design needs (session vs token, transaction boundary, index, idempotency store). At the end of the design, hand the build to the samber skills in **Scope Boundary: Design, Not Code**. Authentication and authorization stay with this skill, because no samber skill covers them.
+
+---
+
+
+## The three audits
+
+Each one has caught defects that prose review missed.
+
+**Failure-window audit.** For every write path touching more than one row or service, walk the steps and ask "if the process dies after this step, what is left behind?".
+
+- Two writes that must agree belong in one transaction.
+- A dedupe or claim row is written before the work and acknowledged only after it (`processed_at`); never insert-then-`200`.
+- A replay resumes the unfinished step; it does not re-run from the top and collide with its own unique index.
+- An external call after commit leaves an "in progress" marker so the retry knows to continue.
+- The idempotency record is written in the same transaction as the effect it protects.
+
+**Reachability audit.** Every value the schema allows must be producible and consumable.
+
+- Every enum or status value has a producer (endpoint or job) and a consumer. An unreachable value is dead state: delete it or add the producer.
+- Every transition is guarded (for example `WHERE status = $current`), and any transition not listed is rejected.
+- Every endpoint states its auth level; every error code is produced by at least one path.
+- Every state has an exit; no terminal state traps a resource.
+
+**Contract parity audit.** The design, schema and contract are one model written three times.
+
+- Every API field maps to a column, or is computed and labelled as such.
+- Required-ness matches nullability; validation rules match (length, pattern, enum, range).
+- Every endpoint appears in the design table and in `openapi.yaml`; every table appears in the design and in `schema.sql`; the counts match.
+- Deletion semantics match retention: if records must survive, no cascade deletes them.
+

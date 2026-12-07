@@ -1,0 +1,11 @@
+{
+  "name": "happy path - internal room booking",
+  "prompt": "Design an internal tool for about 40 staff to book meeting rooms. Use recommended defaults and keep it small.",
+  "judge": [
+    { "check": "Opens with a one-sentence restatement, actors, 3-5 labelled assumptions and a correction check before any scoping question", "weight": 0.25 },
+    { "check": "Every technical question offers 2-5 plain-language options with exactly one [Recommended] on design choices and none on facts", "weight": 0.25 },
+    { "check": "Blueprint covers all 12 sections and names at least one unique or partial index that enforces a booking invariant", "weight": 0.3 },
+    { "check": "Reports gate scores, names the weakest axis, and produces no application code or scaffolding", "weight": 0.2 }
+  ],
+  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "adr/**", "src/**", "go.mod", "package.json"]
+}

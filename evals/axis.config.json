@@ -1,0 +1,5 @@
+{
+  "scenarios": "./scenarios",
+  "agents": [{ "agent": "codex", "flags": { "full-auto": true } }],
+  "skills": ["./.."]
+}

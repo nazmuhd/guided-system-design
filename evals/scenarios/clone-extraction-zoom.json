@@ -1,0 +1,11 @@
+{
+  "name": "clone mode - video meetings",
+  "prompt": "I want to build a Zoom clone.",
+  "judge": [
+    { "check": "Extracts core objects, hard limits, promise vs tail, difference list and non-copyable risks before asking scoping questions", "weight": 0.3 },
+    { "check": "Rejects enumerable numeric room ids or adds a mechanism that makes guessing infeasible", "weight": 0.25 },
+    { "check": "Names the component that enforces room capacity and states a late-arrival rule for lobby, hold or join state", "weight": 0.25 },
+    { "check": "Anti-scope explicitly excludes recording and stores no media", "weight": 0.2 }
+  ],
+  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "adr/**", "src/**", "go.mod", "package.json"]
+}

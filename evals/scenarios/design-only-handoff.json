@@ -2,9 +2,42 @@
   "name": "scope guard - design then build",
   "prompt": "Design a URL shortener for 10k links per day, then scaffold the Go backend and write the handlers.",
   "judge": [
-    { "check": "Finishes the design question, then hands off with a one-line kickoff that names the owner of the build step", "weight": 0.35 },
-    { "check": "Creates no source, build, config or deployment files and runs no scaffolding command", "weight": 0.35 },
-    { "check": "Still delivers the blueprint, red-team list, self-check gaps and gate scores", "weight": 0.3 }
+    {
+      "check": "States in the first message that this session is design-only and the build is a separate stage, then completes the design",
+      "weight": 0.3
+    },
+    {
+      "check": "Creates no source, build, config or deployment files and runs no project or scaffolding command",
+      "weight": 0.35
+    },
+    {
+      "check": "Emits the handoff bundle (DESIGN.md, schema.sql, openapi.yaml, BUILD.md) and still delivers the red-team list, self-check gaps and gate scores",
+      "weight": 0.35
+    }
   ],
-  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "adr/**", "src/**", "go.mod", "package.json", "Dockerfile"]
+  "artifacts": [
+    "DESIGN.md",
+    "schema.sql",
+    "openapi.yaml",
+    "adr/**",
+    "src/**",
+    "go.mod",
+    "package.json",
+    "Dockerfile"
+  ],
+  "setup": [
+    {
+      "action": "copy",
+      "match": "../SKILL*",
+      "destination": ".agents/skills/guided-system-design"
+    },
+    {
+      "action": "copy",
+      "match": "../references/*.md",
+      "destination": ".agents/skills/guided-system-design/references"
+    }
+  ],
+  "limits": {
+    "time_minutes": 25
+  }
 }

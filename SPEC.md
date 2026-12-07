@@ -6,6 +6,8 @@ Maintenance contract. Runtime instructions live in `SKILL.md` and `references/`;
 
 Turn a rough product idea into an implementation-ready design, then stop. The skill owns the interview, the constraints, the blueprint, the artifacts and their validation. It does not own the build.
 
+This is stage 1 of a two-stage pipeline: the design and its artifacts are the input to the build stage (the samber Golang skills for a Go backend), which implements without re-interviewing the user about architecture.
+
 ## Scope
 
 In scope:
@@ -13,7 +15,7 @@ In scope:
 - Phase 0 restatement and assumptions
 - Scoping interview with plain-language options
 - Blueprint: architecture, data model, flows, API, security, reliability, capacity, triggers, build order, decision log, acceptance tests
-- Optional artifacts: `DESIGN.md`, `schema.sql`, `openapi.yaml`, ADRs, and their validators
+- Handoff artifacts, default when the design will be built: `DESIGN.md`, `schema.sql`, `openapi.yaml`, `BUILD.md`, ADRs, and their validators
 - Red-team list, self-check gaps, gate scores
 
 Out of scope:
@@ -24,13 +26,13 @@ Out of scope:
 ## Users And Trigger Context
 
 - Primary users: solo builders and small teams choosing an architecture, reviewing one, or cloning a product.
-- Common requests: "design X", "review this design", "build me a X clone", "is this schema right", "what breaks at scale".
+- Common requests: "design X", "design X and then build it", "review this design", "build me a X clone", "is this schema right", "what breaks at scale".
 - Should not trigger for: "why does my effect run twice", "write the Go handler", "scaffold a Next.js app", "fix this bug".
 
 ## Runtime Contract
 
-- Required first actions: state the mode in one line; write Phase 0 (one sentence, actors, 3-5 assumptions, correction check); offer the fast-track shortcut.
-- Required outputs: blueprint or mode-specific findings, red-team list, self-check gaps, gate scores, one-line next step.
+- Required first actions: state the mode in one line; claim the design step even when the request also asks to build, and state the two-stage boundary; write Phase 0 (one sentence, actors, 3-5 assumptions, correction check); offer the fast-track shortcut.
+- Required outputs: blueprint or mode-specific findings, red-team list, self-check gaps, gate scores, one-line next step, and the handoff bundle (`DESIGN.md`, `schema.sql`, `openapi.yaml`, `BUILD.md`, ADRs) when the design will be built.
 - Non-negotiable constraints: server-side authorization per request; one named isolation enforcement point; idempotency on writes and webhooks; transactional outbox; PII lifecycle; backups with RPO/RTO; third-party facts labelled `[Verified: source]` or `[Unverified: ...]`.
 - Bundled files loaded at runtime: `references/interview.md`, `references/blueprint.md`, `references/guardrails.md`, `references/examples.md`, `references/handoff.md`, per the Reference map in `SKILL.md`.
 
@@ -76,8 +78,8 @@ Re-check this table when a stack major version changes, and delete any claim tha
 
 ## Validation
 
-- Lightweight: `uv run scripts/quick_validate.py .` from the skill-writer directory, or any structural check that enforces valid frontmatter, existing referenced files and the 20k ceiling.
-- Deeper: run one scenario end to end; when artifacts are produced, apply `schema.sql`, lint `openapi.yaml` and run the parity check, including its negative test.
+- Lightweight: `uv run scripts/quick_validate.py .` from this repository, which enforces valid frontmatter, existing referenced files and the 20k ceiling.
+- Deeper: `npx @netlify/axis run --config evals/axis.config.json` (agent: opencode). Each scenario copies the skill into `.agents/skills/guided-system-design` because AXIS does not inject skills for the opencode adapter; `skill-loads` proves the wiring before any design run. When artifacts are produced, apply `schema.sql`, lint `openapi.yaml` and run the parity check, including its negative test.
 - Holdouts: clone mode and the vendor-fact case, since both regressed in practice.
 - Acceptance gates: no structural errors, no size warning, no critical eval dimension regressed, and the motivating case improved.
 
@@ -87,6 +89,7 @@ Re-check this table when a stack major version changes, and delete any claim tha
 - Clone extraction still needs judgment about what defines the reference product.
 - References cost one tool read each; harnesses that cannot read bundled files degrade the design to the inline summaries.
 - Cost figures are estimates until checked against real bills.
+- Skill selection belongs to the harness. A request that also says "scaffold" can pull implementation skills first; the description claims priority and a routing line in `AGENTS.md` is the reliable fix. Nothing in the skill can force its own selection.
 
 ## Maintenance Notes
 

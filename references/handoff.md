@@ -49,3 +49,21 @@ Every mode closes with a one-line handoff, not with code, for a Go build for exa
 
 **If the user asks for code mid-design:** close the open design question in one short paragraph, then hand off with a one-line kickoff that names the owner of the next step (the samber skills for a Go build, or the chosen stack's tooling otherwise). Do not start coding and do not silently switch into implementation mode.
 
+
+
+## Build handoff: `BUILD.md`
+
+Emit `BUILD.md` beside the other artifacts. It is the file the build stage reads; keep it under a page and use fixed sections:
+
+- **Stack and versions**: language, framework, database, runtime, package manager.
+- **Layout and boundaries**: the package/module structure and which layer owns what (from the design decision, not invented later).
+- **Environment**: every env var and secret, with purpose and source, never values.
+- **Data**: migration tool, how to apply `schema.sql`, seed/fixture policy, rollback.
+- **API**: where `openapi.yaml` lives, auth scheme, error envelope, versioning, rate-limit store.
+- **Jobs**: each job, schedule, lock, retry and dead-letter path.
+- **Commands**: install, build, test, run, lint. Exact commands, no placeholders.
+- **Exists vs stubbed**: what the design settles and what the build must still decide, with the owner.
+- **Acceptance tests**: the design's list, marked day-1 or later, with the check that proves each one.
+- **Build order**: which implementation skills run in what order, and what each consumes.
+
+The build stage does not re-interview the user about architecture. If `BUILD.md` would leave a decision open, close it in the design first.

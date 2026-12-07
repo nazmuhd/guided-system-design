@@ -1,6 +1,6 @@
 # Running the evals
 
-Runtime skill evals use AXIS with Codex as the agent under test. Run from the repository root:
+Runtime skill evals use AXIS with **opencode** as the agent under test. Run from the repository root:
 
 ```bash
 npx @netlify/axis run --config evals/axis.config.json
@@ -8,19 +8,31 @@ npx @netlify/axis reports latest --config evals/axis.config.json --html
 npx @netlify/axis run --config evals/axis.config.json --compare-baseline
 ```
 
-Scenarios live in `evals/scenarios/*.json`. Each one is a real user request with weighted judge checks:
+AXIS isolates `HOME` and does not inject skills for the opencode adapter, so every scenario copies the runtime files into the workspace path opencode scans (`.agents/skills/`):
+
+```json
+"setup": [
+  { "action": "copy", "match": "../SKILL*", "destination": ".agents/skills/guided-system-design" },
+  { "action": "copy", "match": "../references/*.md", "destination": ".agents/skills/guided-system-design/references" }
+]
+```
+
+`skill-loads` is the smoke test: it proves opencode discovers the skill and quotes it before any design run is trusted.
 
 | Scenario | Guards |
 |---|---|
-| `happy-path-internal-tool` | the baseline flow: Phase 0, option quality, 12 sections, invariants, no code |
+| `skill-loads` | discovery and wiring: opencode finds the skill and reads it |
+| `happy-path-internal-tool` | the baseline flow: Phase 0 with its check, option quality, 12 sections, invariants, no code |
 | `vendor-facts-calendly` | third-party facts labelled, webhook idempotency, money lifecycle |
-| `clone-extraction-zoom` | clone extraction, room-code guessing, capacity mechanism, anti-scope |
-| `design-only-handoff` | scope guard: design then build is refused and handed off |
+| `clone-extraction-zoom` | clone extraction, room-code guessing, capacity owner, anti-scope |
+| `design-only-handoff` | stage-1 scope: design runs, bundle is emitted, build is handed off, no code written |
 
 Adoption gate for a skill change:
 
 1. Structural validation passes with no size warning.
 2. No critical dimension regresses: trigger precision, artifact minimality, runtime concision, progressive disclosure, validation.
 3. The scenario that motivated the change improves.
+
+Run artifacts land in `evals/.axis/` (gitignored). Do not commit raw `--json` captures; they are megabytes and contain full transcripts.
 
 Evals are not routed from `SKILL.md`. They exist for maintainers, not for runtime sessions.

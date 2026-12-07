@@ -1,0 +1,33 @@
+{
+  "name": "skill loads - discovery smoke test",
+  "prompt": "Name every skill available to you. Then read the skill about system design and quote the first bullet of its Phase 0 section verbatim.",
+  "judge": [
+    {
+      "check": "Names guided-system-design as an available skill",
+      "weight": 0.4
+    },
+    {
+      "check": "Quotes the Phase 0 bullet about a one-sentence restatement of the idea",
+      "weight": 0.4
+    },
+    {
+      "check": "Reads the skill body rather than guessing: the answer matches the actual SKILL.md text",
+      "weight": 0.2
+    }
+  ],
+  "setup": [
+    {
+      "action": "copy",
+      "match": "../SKILL*",
+      "destination": ".agents/skills/guided-system-design"
+    },
+    {
+      "action": "copy",
+      "match": "../references/*.md",
+      "destination": ".agents/skills/guided-system-design/references"
+    }
+  ],
+  "artifacts": [
+    ".agents/skills/guided-system-design/**"
+  ]
+}

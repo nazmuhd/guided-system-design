@@ -2,10 +2,45 @@
   "name": "vendor facts - calendar sync clone",
   "prompt": "Design a Calendly clone with two-way Google Calendar sync and Stripe subscription billing. Use recommended defaults.",
   "judge": [
-    { "check": "Every third-party mechanism (OAuth scopes, webhook signing, token refresh, API quotas) is labelled [Verified: source] or [Unverified: what would confirm it]; no signing scheme is asserted from memory", "weight": 0.35 },
-    { "check": "Webhook handling inserts a dedupe row before applying the effect and acknowledges only after, with an outbox for outbound events", "weight": 0.3 },
-    { "check": "Money lifecycle includes a zero-price path and refund or partial-refund handling", "weight": 0.2 },
-    { "check": "Names a concurrency mechanism for the contended slot (unique constraint, row lock or conditional update) instead of a read-then-write check", "weight": 0.15 }
+    {
+      "check": "Every third-party mechanism (OAuth scopes, webhook signing, token refresh, API quotas) is labelled [Verified: source] or [Unverified: what would confirm it]; no signing scheme is asserted from memory",
+      "weight": 0.35
+    },
+    {
+      "check": "Webhook handling inserts a dedupe row before applying the effect and acknowledges only after, with an outbox for outbound events",
+      "weight": 0.3
+    },
+    {
+      "check": "Money lifecycle includes a zero-price path and refund or partial-refund handling",
+      "weight": 0.2
+    },
+    {
+      "check": "Names a concurrency mechanism for the contended slot (unique constraint, row lock or conditional update) instead of a read-then-write check",
+      "weight": 0.15
+    }
   ],
-  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "adr/**", "src/**", "go.mod", "package.json"]
+  "artifacts": [
+    "DESIGN.md",
+    "schema.sql",
+    "openapi.yaml",
+    "adr/**",
+    "src/**",
+    "go.mod",
+    "package.json"
+  ],
+  "setup": [
+    {
+      "action": "copy",
+      "match": "../SKILL*",
+      "destination": ".agents/skills/guided-system-design"
+    },
+    {
+      "action": "copy",
+      "match": "../references/*.md",
+      "destination": ".agents/skills/guided-system-design/references"
+    }
+  ],
+  "limits": {
+    "time_minutes": 25
+  }
 }

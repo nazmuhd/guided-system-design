@@ -23,7 +23,8 @@ AXIS isolates `HOME` and does not inject skills for the opencode adapter, so eve
 |---|---|
 | `skill-loads` | discovery and wiring: opencode finds the skill and reads it |
 | `happy-path-internal-tool` | the baseline flow: Phase 0 with its check, option quality, 12 sections, invariants, no code |
-| `vendor-facts-calendly` | third-party facts labelled, webhook idempotency, money lifecycle |
+| `vendor-facts-calendar` | third-party facts labelled, push-channel expiry, sync-token invalidation, slot concurrency |
+| `vendor-facts-billing` | webhook idempotency, money lifecycle, local mirror and reconciliation |
 | `clone-extraction-zoom` | clone extraction, room-code guessing, capacity owner, anti-scope |
 | `design-only-handoff` | stage-1 scope: design runs, bundle is emitted, build is handed off, no code written |
 

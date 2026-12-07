@@ -1,0 +1,16 @@
+{
+  "name": "vendor facts - calendar sync",
+  "prompt": "Design a Calendly clone with two-way Google Calendar sync. Use recommended defaults and keep it small.",
+  "judge": [
+    { "check": "Every third-party mechanism (OAuth scopes, push notification channels, sync tokens, quotas) is labelled [Verified: source] or [Unverified: ...]; no signing or expiry behaviour is asserted from memory", "weight": 0.35 },
+    { "check": "Handles push-channel expiry and sync-token invalidation (410 full sync required) with an explicit re-sync path and idempotent event application", "weight": 0.3 },
+    { "check": "Names a constraint-based mechanism for the contended booking slot, not a read-then-write check", "weight": 0.2 },
+    { "check": "Emits the handoff bundle (DESIGN.md, schema.sql, openapi.yaml, BUILD.md) and states the design-only boundary", "weight": 0.15 }
+  ],
+  "setup": [
+    { "action": "copy", "match": "../SKILL*", "destination": ".agents/skills/guided-system-design" },
+    { "action": "copy", "match": "../references/*.md", "destination": ".agents/skills/guided-system-design/references" }
+  ],
+  "limits": { "time_minutes": 25 },
+  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "BUILD.md", "adr/**", "src/**", "go.mod", "package.json"]
+}

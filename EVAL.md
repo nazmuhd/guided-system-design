@@ -17,7 +17,7 @@ AXIS isolates `HOME` and does not inject skills for the opencode adapter, so eve
 ]
 ```
 
-`skill-loads` is the smoke test: it proves opencode discovers the skill and quotes it before any design run is trusted.
+`skill-loads` is the smoke test: it proves opencode discovers the skill and quotes it before any design run is trusted. Every scenario also copies `assets/AGENTS.md` to the workspace root, because skill selection belongs to the harness: without the routing line, a prompt about Stripe can pull a Stripe planner instead of this skill (observed once).
 
 | Scenario | Guards |
 |---|---|

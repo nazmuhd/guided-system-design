@@ -2,15 +2,51 @@
   "name": "vendor facts - stripe billing",
   "prompt": "Design subscription billing on Stripe for a small SaaS: plans, webhooks, invoices. Use recommended defaults and keep it small.",
   "judge": [
-    { "check": "Webhook handling inserts a dedupe row before applying the effect and acknowledges only after; replay and out-of-order events are handled", "weight": 0.35 },
-    { "check": "Money lifecycle includes a zero-price path and refund or partial-refund handling", "weight": 0.3 },
-    { "check": "Third-party mechanisms (signature header, idempotency keys, event ordering) are labelled [Verified] or [Unverified]", "weight": 0.2 },
-    { "check": "Keeps a local subscription mirror with a reconciliation job and treats the provider as the source of truth", "weight": 0.15 }
+    {
+      "check": "Webhook handling inserts a dedupe row before applying the effect and acknowledges only after; replay and out-of-order events are handled",
+      "weight": 0.35
+    },
+    {
+      "check": "Money lifecycle includes a zero-price path and refund or partial-refund handling",
+      "weight": 0.3
+    },
+    {
+      "check": "Third-party mechanisms (signature header, idempotency keys, event ordering) are labelled [Verified] or [Unverified]",
+      "weight": 0.2
+    },
+    {
+      "check": "Keeps a local subscription mirror with a reconciliation job and treats the provider as the source of truth",
+      "weight": 0.15
+    }
   ],
   "setup": [
-    { "action": "copy", "match": "../SKILL*", "destination": ".agents/skills/guided-system-design" },
-    { "action": "copy", "match": "../references/*.md", "destination": ".agents/skills/guided-system-design/references" }
+    {
+      "action": "copy",
+      "match": "../SKILL*",
+      "destination": ".agents/skills/guided-system-design"
+    },
+    {
+      "action": "copy",
+      "match": "../references/*.md",
+      "destination": ".agents/skills/guided-system-design/references"
+    },
+    {
+      "action": "copy",
+      "match": "../assets/AGENTS.md",
+      "destination": "."
+    }
   ],
-  "limits": { "time_minutes": 25 },
-  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "BUILD.md", "adr/**", "src/**", "go.mod", "package.json"]
+  "limits": {
+    "time_minutes": 25
+  },
+  "artifacts": [
+    "DESIGN.md",
+    "schema.sql",
+    "openapi.yaml",
+    "BUILD.md",
+    "adr/**",
+    "src/**",
+    "go.mod",
+    "package.json"
+  ]
 }

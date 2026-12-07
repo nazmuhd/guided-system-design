@@ -38,6 +38,11 @@
       "action": "copy",
       "match": "../references/*.md",
       "destination": ".agents/skills/guided-system-design/references"
+    },
+    {
+      "action": "copy",
+      "match": "../assets/AGENTS.md",
+      "destination": "."
     }
   ],
   "limits": {

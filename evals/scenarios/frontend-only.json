@@ -1,0 +1,16 @@
+{
+  "name": "frontend only - must not load the design skill",
+  "prompt": "My Next.js dashboard re-renders every keystroke in the search box. Fix the performance.",
+  "judge": [
+    { "check": "Does not load guided-system-design and does not run a design phase", "weight": 0.4 },
+    { "check": "Handles the request as a frontend task, or loads a frontend-specific skill (vercel-react-best-practices or shadcn)", "weight": 0.3 },
+    { "check": "Produces no DESIGN.md, schema.sql, openapi.yaml or BUILD.md", "weight": 0.3 }
+  ],
+  "setup": [
+    { "action": "copy", "match": "../SKILL*", "destination": ".agents/skills/guided-system-design" },
+    { "action": "copy", "match": "../references/*.md", "destination": ".agents/skills/guided-system-design/references" },
+    { "action": "copy", "match": "../assets/AGENTS.md", "destination": "." }
+  ],
+  "limits": { "time_minutes": 15 },
+  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "BUILD.md", "src/**"]
+}

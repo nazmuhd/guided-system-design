@@ -9,4 +9,7 @@ For any new product, feature, backend, schema or API:
 3. Do not re-interview the user about architecture. The bundle is the source of truth; if
    a decision is missing, close it in the design before writing code.
 
+4. Frontend work — React/Next.js components, styling, performance, UI polish — goes to the
+   Vercel React best-practices and shadcn skills. Do not re-run the design stage for it.
+
 If a request says "design X and then build it", that is two stages, not one session.

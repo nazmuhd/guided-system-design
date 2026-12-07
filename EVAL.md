@@ -26,6 +26,7 @@ AXIS isolates `HOME` and does not inject skills for the opencode adapter, so eve
 | `vendor-facts-calendar` | third-party facts labelled, push-channel expiry, sync-token invalidation, slot concurrency |
 | `vendor-facts-billing` | webhook idempotency, money lifecycle, local mirror and reconciliation |
 | `clone-extraction-zoom` | clone extraction, room-code guessing, capacity owner, anti-scope |
+| `frontend-only` | negative trigger: a React performance request must not load the design skill |
 | `design-only-handoff` | stage-1 scope: design runs, bundle is emitted, build is handed off, no code written |
 
 Adoption gate for a skill change:

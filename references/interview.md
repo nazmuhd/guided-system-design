@@ -116,7 +116,7 @@ Baseline: A; add B or C for consumer apps; add D only for B2B; add E if other sy
 
 **D3. Database** - what stores the data?
 * **A) Postgres `[Recommended default]`:** relational, strong constraints, RLS, and JSONB when you need it.
-* **B) MySQL:** relational and widely supported, but it has no native row-level security, so tenant isolation lives in the repository layer.
+* **B) MySQL:** relational and widely supported; access control is privilege-based, so tenant isolation lives in the repository layer (mandatory `tenant_id` filter).
 * **C) MongoDB:** document model; flexible schema. Multi-document transactions require a replica set (not a standalone).
 * **D) SQLite / embedded:** single-node or local-first.
 * **E) Managed or other (describe it).**

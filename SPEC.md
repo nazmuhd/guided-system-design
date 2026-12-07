@@ -49,12 +49,30 @@ Useful improvement sources:
 
 Must not store: secrets, tokens, customer data, private URLs or identifiers that are not needed to reproduce a case.
 
+### Verified vendor claims
+
+`SKILL.md` and `references/` make a small number of factual claims about third-party products. Each one is listed here with the source it was checked against on 2026-12-07. A vendor claim that is not in this table is not verified: do not add one without adding a row.
+
+| Claim | Source |
+|---|---|
+| Route Handlers can stream SSE with `ReadableStream` and `text/event-stream` | Next.js docs, `docs/01-app/02-guides/streaming.mdx` (Context7) |
+| `runtime = 'nodejs'` is a route segment config; `maxDuration` sets the execution limit platforms read from the build | Next.js docs, `.../route-segment-config/maxDuration.mdx` (Context7) |
+| `cookies()` is async; mutation is rejected outside a Server Action or Route Handler with `Cookies can only be modified in a Server Action or Route Handler` | Next.js source, `request-cookies.ts` (Context7) |
+| Self-hosting streams behind nginx needs proxy buffering disabled (`X-Accel-Buffering: no`) | Next.js docs, `docs/01-app/02-guides/self-hosting.mdx` (Context7) |
+| Vite dev server proxies with `server.proxy` and `changeOrigin` | Vite docs, `docs/config/server-options.md` (Context7) |
+| PostgreSQL row-level security uses `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` and `CREATE POLICY` | `postgresql.org/docs/current/ddl-rowsecurity.html` (Context7) |
+| MongoDB multi-document transactions require a replica set or sharded cluster; standalone deployments do not support them | MongoDB manual, `core/transactions-production-consideration.txt` (Context7) |
+| MySQL access control is privilege and role based | `dev.mysql.com/doc/mysql-secure-deployment-guide/8.0/en/secure-deployment-roles-dynamic-privileges.html` (Context7) |
+
+Re-check this table when a stack major version changes, and delete any claim that no longer holds.
+
 ## Reference Architecture
 
 - `SKILL.md` contains: the behavior contract, phase flow, pointers, rubric, quality bar, gate. Target under 20,000 characters.
 - `references/` contains: interview bank and defaults, blueprint detail, guardrails and audit rules, worked examples, handoff and output contract.
 - `evals/` contains: AXIS scenarios and config. Not routed from `SKILL.md`.
-- `scripts/` and `assets/`: none. Validation commands are run ad hoc against a scratch environment.
+- `scripts/` contains: the vendored structural validator `quick_validate.py` (same checks the skill-writer validator runs: frontmatter, referenced files, size ceiling).
+- `assets/`: none. Validation commands are run ad hoc against a scratch environment.
 
 ## Validation
 

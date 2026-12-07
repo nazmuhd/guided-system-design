@@ -1,0 +1,7 @@
+# AXIS run artifacts (reports, transcripts, workspaces)
+.axis/
+evals/.axis/
+
+# OS noise
+.DS_Store
+Thumbs.db

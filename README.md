@@ -30,6 +30,7 @@ cp references/*.md ~/.agents/skills/guided-system-design/references/
 | `references/handoff.md` | handoff map, output contract, scope wording |
 | `SPEC.md` | maintenance contract |
 | `EVAL.md` + `evals/` | AXIS scenarios and config for maintainers |
+| `scripts/quick_validate.py` | structural validator (vendored from skill-writer) |
 
 ## Validate
 

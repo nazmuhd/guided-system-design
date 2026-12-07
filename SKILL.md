@@ -179,7 +179,7 @@ Then check the design against this rubric:
 - [ ] Assumptions and open questions are listed.
 - [ ] Every third-party fact (signing, token format, quota, limit) is labelled `[Verified]` with a source, or `[Unverified]` with the check that resolves it.
 - [ ] Every derived counter or cache has one source of truth and a reconciliation job.
-- [ ] Every paid flow has a zero-price path and a refund path.
+- [ ] Every paid flow has a zero-price path; if refunds are out of v1, the full and partial refund consequence and the reconciliation are still defined.
 - [ ] Every external side effect has a named job with retry and a dead-letter path.
 - [ ] Every hold or TTL has a late-confirmation rule (what happens if the external event arrives after expiry?).
 

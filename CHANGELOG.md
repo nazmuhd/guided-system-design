@@ -4,6 +4,25 @@ All notable changes to this skill are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.3] - 2026-12-07
+
+### Fixed
+
+- The money lifecycle now requires the refund *consequence*, not the self-serve
+  feature: when refunds are out of v1, the design must still say what
+  `charge.refunded` does for full vs partial refunds, who records the credit
+  note, and what the reconciler repairs. The billing design scoped refunds out
+  entirely and scored 5/10.
+- Entitlement is required per subscription status (`trialing`, `active`,
+  `past_due`, `unpaid`, `paused`, `canceled`, `incomplete`).
+
+### Verified (Context7)
+
+- Stripe refunds are line-item credits; a credit note generates or links a refund,
+  and a partial refund is an amount, not a status change.
+- `incomplete_expired` is terminal; a trial with no payment method can be set to
+  `pause` at trial end.
+
 ## [1.3.2] - 2026-12-07
 
 ### Fixed

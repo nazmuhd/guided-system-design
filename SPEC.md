@@ -65,6 +65,9 @@ Must not store: secrets, tokens, customer data, private URLs or identifiers that
 | Vite dev server proxies with `server.proxy` and `changeOrigin` | Vite docs, `docs/config/server-options.md` (Context7) |
 | PostgreSQL row-level security uses `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` and `CREATE POLICY` | `postgresql.org/docs/current/ddl-rowsecurity.html` (Context7) |
 | MongoDB multi-document transactions require a replica set or sharded cluster; standalone deployments do not support them | MongoDB manual, `core/transactions-production-consideration.txt` (Context7) |
+| Stripe refunds are line-item credits: a credit note can generate a refund (`refund_amount`) or link an existing one; partial refunds are an amount, not a status change | `docs.stripe.com/tax/invoicing/refunds` (Context7) |
+| Stripe subscriptions have `incomplete`, `incomplete_expired`, `trialing`, `active`, `past_due`, `canceled`, `unpaid`, `paused`; `incomplete_expired` is terminal | `docs.stripe.com/api/subscriptions/object` (Context7) |
+| A free trial without a payment method can be made to `pause` at trial end (`trial_settings[end_behavior][missing_payment_method]`) | `docs.stripe.com/billing/subscriptions/trials/free-trials` (Context7) |
 | MySQL access control is privilege and role based | `dev.mysql.com/doc/mysql-secure-deployment-guide/8.0/en/secure-deployment-roles-dynamic-privileges.html` (Context7) |
 | Stripe signs webhooks with `Stripe-Signature`; the timestamp is inside the signed payload, libraries default to a 5-minute tolerance, and retries are re-signed | `docs.stripe.com/webhooks` (Context7) |
 | Stripe does not guarantee event order; dedupe by event id, not `created` | `docs.stripe.com/webhooks` (Context7) |

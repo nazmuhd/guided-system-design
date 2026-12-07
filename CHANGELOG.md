@@ -18,7 +18,11 @@ All notable changes to this skill are recorded here. The format follows
 
 ### Verified
 
-- Label audit fixed: billing's third-party labels went 0/10 -> 10/10, score 90/85.
+- Billing: 90 axis / 85 goal, third-party labels 0/10 -> 10/10.
+- Clone: 95 axis / 100 goal, capacity enforcement 2/10 -> 10/10 (SFU
+  `max_participants` plus the late-arrival rule), 26 minutes.
+- These two re-runs are the post-fix evidence; the other six scenarios are the
+  1.2.0 baseline.
 
 ## [1.3.1] - 2026-12-07
 

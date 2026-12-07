@@ -110,13 +110,13 @@ Eight scenarios, scored by a judge against observable criteria:
 
 | Scenario | Guards | Last score |
 |---|---|---|
-| `skill-loads` | discovery and wiring | 99 |
-| `happy-path-internal-tool` | baseline flow, Phase 0, no code | 97 |
-| `design-only-handoff` | design then build: stop, bundle, hand off | 94 |
-| `clone-extraction-zoom` | clone extraction, room codes, capacity owner | 91 |
-| `vendor-facts-calendar` | third-party facts, push-channel expiry, sync tokens | 95 |
-| `vendor-facts-billing` | webhook idempotency, money lifecycle, mirror | 93 |
-| `frontend-only` | a frontend request must not load this skill | 98 |
+| `skill-loads` | discovery and wiring | 98 |
+| `happy-path-internal-tool` | baseline flow, Phase 0, no code | 95 |
+| `design-only-handoff` | design then build: stop, bundle, hand off | 77 (goal 100) |
+| `clone-extraction-zoom` | clone extraction, room codes, capacity owner | 95 |
+| `vendor-facts-calendar` | third-party facts, push-channel expiry, sync tokens | 92 |
+| `vendor-facts-billing` | webhook idempotency, money lifecycle, mirror | 90 |
+| `frontend-only` | a frontend request must not load this skill | 97 |
 | `fullstack-go-next` | both sides designed, two build lanes | 95 |
 
 ```bash
@@ -124,7 +124,7 @@ npm run eval:smoke   # ~2 min, after any edit
 npm run eval         # all scenarios, ~45 min, before a tag
 ```
 
-Scores come from separate runs on the same skill version; a full suite takes 30–45 minutes.
+Baseline is the 1.2.0 full suite (average 90); clone and billing carry post-fix re-runs. A full suite takes 45–60 minutes.
 
 ## Versioning
 

@@ -4,6 +4,17 @@ All notable changes to this skill are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.4] - 2026-12-07
+
+### Verified
+
+- Billing with the skill pinned: 95 axis / 97 goal, 25 minutes.
+  Money lifecycle 5/10 -> 10/10, third-party labels 10/10, mirror 10/10,
+  webhook dedupe 9/10.
+- Vendor scenarios now name the skill in the prompt, so they test design quality
+  rather than probabilistic skill selection. Routing stays covered by
+  `skill-loads` and `frontend-only`.
+
 ## [1.3.3] - 2026-12-07
 
 ### Fixed

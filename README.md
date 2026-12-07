@@ -115,7 +115,7 @@ Eight scenarios, scored by a judge against observable criteria:
 | `design-only-handoff` | design then build: stop, bundle, hand off | 77 (goal 100) |
 | `clone-extraction-zoom` | clone extraction, room codes, capacity owner | 95 |
 | `vendor-facts-calendar` | third-party facts, push-channel expiry, sync tokens | 92 |
-| `vendor-facts-billing` | webhook idempotency, money lifecycle, mirror | 90 |
+| `vendor-facts-billing` | webhook idempotency, money lifecycle, mirror | 95 |
 | `frontend-only` | a frontend request must not load this skill | 97 |
 | `fullstack-go-next` | both sides designed, two build lanes | 95 |
 

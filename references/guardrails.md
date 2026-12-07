@@ -59,3 +59,12 @@ Each one has caught defects that prose review missed.
 - Every endpoint appears in the design table and in `openapi.yaml`; every table appears in the design and in `schema.sql`; the counts match.
 - Deletion semantics match retention: if records must survive, no cascade deletes them.
 
+
+## Third-party event traps (verified 2026-12-07)
+
+- **Stripe signatures:** `Stripe-Signature` carries a timestamp that is part of the signed payload; the official libraries default to a 5-minute tolerance, and every retry is re-signed. Never cache a signature, and never set the tolerance to 0 (that disables the recency check).
+- **Stripe ordering:** delivery order is not guaranteed. Dedupe on the event id, never on `created` (second resolution, so collisions are normal).
+- **Stripe idempotency keys:** retained for at least 24 hours. Retrying with the same key after it is dropped can execute a second request, so bound retries to that window and then reconcile from the object or the webhook.
+- **Google Calendar:** push channels expire and are not auto-renewed; an invalid sync token returns `410 fullSyncRequired` and requires a full re-sync.
+
+Sources: docs.stripe.com/webhooks, docs.stripe.com/error-low-level, developers.google.com/workspace/calendar.

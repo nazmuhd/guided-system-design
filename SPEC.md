@@ -65,6 +65,9 @@ Must not store: secrets, tokens, customer data, private URLs or identifiers that
 | PostgreSQL row-level security uses `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` and `CREATE POLICY` | `postgresql.org/docs/current/ddl-rowsecurity.html` (Context7) |
 | MongoDB multi-document transactions require a replica set or sharded cluster; standalone deployments do not support them | MongoDB manual, `core/transactions-production-consideration.txt` (Context7) |
 | MySQL access control is privilege and role based | `dev.mysql.com/doc/mysql-secure-deployment-guide/8.0/en/secure-deployment-roles-dynamic-privileges.html` (Context7) |
+| Stripe signs webhooks with `Stripe-Signature`; the timestamp is inside the signed payload, libraries default to a 5-minute tolerance, and retries are re-signed | `docs.stripe.com/webhooks` (Context7) |
+| Stripe does not guarantee event order; dedupe by event id, not `created` | `docs.stripe.com/webhooks` (Context7) |
+| Stripe idempotency keys are retained at least 24 hours; reuse after removal can execute a new request | `docs.stripe.com/error-low-level` (Context7) |
 
 Re-check this table when a stack major version changes, and delete any claim that no longer holds.
 

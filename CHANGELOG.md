@@ -4,6 +4,22 @@ All notable changes to this skill are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.2] - 2026-12-07
+
+### Fixed
+
+- The capacity enforcement point is now part of the clone extraction's hard-limits
+  row, so it is produced even when the model skips the enforcement-points row:
+  "enforced by the SFU at connect time, never by an API counter".
+- Phase 3 and the rubric now ask for the mechanism that enforces each limit, not a
+  component name.
+- The money lifecycle asks for the zero-price, refund and partial-refund path per
+  money state, and the event that moves it. Billing scored 5/10 on this twice.
+
+### Verified
+
+- Label audit fixed: billing's third-party labels went 0/10 -> 10/10, score 90/85.
+
 ## [1.3.1] - 2026-12-07
 
 ### Fixed

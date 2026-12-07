@@ -119,7 +119,7 @@ Security and day-1 conventions are always-on, never a menu choice. Open `referen
 
 Open `references/blueprint.md` and write the 12 sections in order, at the depth listed there:
 
-0 one-pager and assumptions; 1 architecture, data flow and client runtime; 2 data model, lifecycles, retention; 3 hardest flows with crash windows; 4 API and error taxonomy; 5 security and authorization matrix; 6 jobs, SLO and latency budget; 7 capacity and cost; 8 scale triggers; 9 build order; 10 decision log and anti-scope; 11 acceptance tests.
+0 one-pager and assumptions; 1 architecture, data flow and client runtime; 2 data model, lifecycles, retention; 3 hardest flows, the enforcement mechanism for each limit, late-arrival rules and crash windows; 4 API and error taxonomy; 5 security and authorization matrix; 6 jobs, SLO and latency budget; 7 capacity and cost; 8 scale triggers; 9 build order; 10 decision log and anti-scope; 11 acceptance tests.
 
 In review and rescue modes, write only the sections you change.
 
@@ -169,7 +169,7 @@ Then check the design against this rubric:
 
 - [ ] Every table is isolated: `tenant_id` plus one stated enforcement point (repository guard or RLS) when shared, schema/DB routing when isolated, or role-checked writes when single-platform.
 - [ ] Every write is authorized, not just authenticated.
-- [ ] The hardest flow has a concurrency story.
+- [ ] The hardest flow has a concurrency story, and every capacity or concurrency limit names the mechanism that enforces it plus its late-arrival rule.
 - [ ] Webhooks and retries are idempotent.
 - [ ] PII has a lifecycle (retention, delete, export).
 - [ ] Backups and rollback exist.

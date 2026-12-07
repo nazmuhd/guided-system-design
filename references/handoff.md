@@ -67,3 +67,7 @@ Emit `BUILD.md` beside the other artifacts. It is the file the build stage reads
 - **Build order**: which implementation skills run in what order, and what each consumes.
 
 The build stage does not re-interview the user about architecture. If `BUILD.md` would leave a decision open, close it in the design first.
+
+## Stage 2 contract
+
+The build stage reads the bundle, not the chat. Copy `assets/AGENTS.md` into the project root so the next session picks the right order: design first, then the stack skills. If a decision is missing from `BUILD.md`, close it in the design; do not improvise it in code.

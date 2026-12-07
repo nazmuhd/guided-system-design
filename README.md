@@ -17,7 +17,7 @@ Skill selection belongs to the harness, so add one routing line to the project's
 For a new product, feature or backend: run guided-system-design first, then the stack skills.
 ```
 
-The skill's description claims priority for design requests that also say "build", but only `AGENTS.md` can enforce the order.
+The skill's description claims priority for design requests that also say "build", but only `AGENTS.md` can enforce the order. A ready-to-copy file lives at `assets/AGENTS.md`.
 
 ## Install
 
@@ -42,6 +42,7 @@ cp references/*.md ~/.agents/skills/guided-system-design/references/
 | `references/examples.md` | good vs bad data model and crash-safe write |
 | `references/handoff.md` | handoff map, `BUILD.md` contract, output contract |
 | `SPEC.md` | maintenance contract |
+| `assets/AGENTS.md` | routing snippet: design first, then the build skills |
 | `EVAL.md` + `evals/` | AXIS scenarios (opencode) and config |
 | `scripts/quick_validate.py` | structural validator (vendored from skill-writer) |
 

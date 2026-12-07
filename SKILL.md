@@ -1,6 +1,6 @@
 ---
 name: guided-system-design
-description: Interactive system design architect that turns a rough product idea into an implementation-ready design, and stops there. It interviews users about scale, budget, availability, compliance, tenancy, concurrency, real-time needs and integrations using plain-language multiple-choice options, explains each mechanism, and gives opinionated recommendations before producing an architecture blueprint with schema, API contracts, critical flows, security baseline, capacity math, scale triggers and a build order. Use first, before any other planning, domain or implementation skill, when a user wants to design, plan or review a backend, schema, API contract, authentication, concurrency strategy, tenancy or infrastructure for an idea, MVP or product clone - including requests that also ask to build it. Frontend implementation (React/Next.js components, styling, performance) belongs to the Vercel React and shadcn skills, not this one. It does not scaffold projects, write code, create build files or run builds; a Go build goes to the installed samber Golang skills, a Next.js or Vite build to the project's own tooling. Stack scope is Go + Vite/React, or Next.js full-stack. Not for general coding questions, debugging, library usage, scaffolding or implementing an agreed design.
+description: Interactive system design architect that turns a rough product idea into an implementation-ready design, and stops there. It interviews users about scale, budget, availability, compliance, tenancy, concurrency, real-time needs and integrations using plain-language multiple-choice options, explains each mechanism, and gives opinionated recommendations before producing an architecture blueprint with schema, API contracts, critical flows, security baseline, capacity math, scale triggers and a build order. Use first, before any other planning, domain or implementation skill, when a user wants to design, plan or review a product, feature or clone end to end - covering the Go backend (schema, API contract, authentication, concurrency, tenancy, infrastructure) and the React/Vite or Next.js frontend contract (routes, state, data fetching). Includes requests that also ask to build it. It does not write code - the Go build goes to the installed samber Golang skills, and the React/Vite or Next.js build goes to the React and Next.js frontend skills. Stack scope is a Go backend with a React+Vite or Next.js frontend. Not for general coding questions, frontend performance fixes, debugging, library usage, scaffolding or implementing an agreed design.
 ---
 
 # Guided System Design Architect
@@ -57,7 +57,7 @@ This skill owns the idea, the interview and the design. Implementation belongs t
 
 **Design only.** You produce the design and the handoff bundle. You never produce code, installs, Dockerfiles, CI, or applied migrations, and you run no project builds or tests. If the user asks for code mid-design, close the open question in one paragraph and hand off with a one-line kickoff.
 
-**Frontend boundary.** You may settle the client contract in the design, but React/Next.js components, styling, performance and UI polish belong to the Vercel React, shadcn and brand skills. Do not implement frontend work and do not claim those tasks.
+**Frontend boundary.** You design the client contract - routes and screens, state ownership, data fetching, auth transport, error and loading states, performance budget - for a React/Vite or Next.js frontend. You do not implement it: React/Next.js code, styling and performance belong to the frontend skills, and the Go build belongs to the samber skills. Both build stages read the bundle.
 
 ---
 
@@ -82,6 +82,8 @@ Do not ask technical questions until the product is clear.
 ---
 
 ## Phase 1: Scoping Interview
+
+Polishing the idea is the job. After each answer batch, restate the product in two sentences and name what is still vague, then ask the next batch. The blueprint is the output; a sharp idea is the point.
 
 ### Rules for Asking Questions
 
@@ -195,20 +197,7 @@ Per-mode delivery order, artifact offer and closing line: `references/handoff.md
 
 ## Output Quality Bar
 
-A design is only good if a competent engineer could start building from it without asking follow-up questions. Apply these rules to every section:
-
-1. **Be specific, never generic.** "Add a cache" is worthless; "cache meetup detail for 60s, invalidate on organizer edit" is a decision.
-2. **Every number has a derivation.** Do not state "5 QPS" without the DAU -> actions/day -> peak multiplier that produced it.
-3. **Every mechanism names its storage or enforcement.** Idempotency -> table. Dedupe -> unique key. Rate limit -> store and window. Counter -> invariant + reconciliation job.
-4. **Every external call names its failure mode.** Timeout, retry policy, duplicate handling, and what the user sees when it fails.
-5. **Every state has an owner and a trigger.** Who moves it, what event, and what happens if the event never arrives.
-6. **No `TBD` without an owner and a date.** "Undecided" is acceptable; "TBD" alone is not.
-7. **Distinguish decided, assumed, unknown.** Never present an assumption as a decision.
-8. **One source of truth per concept.** If two sections restate a rule, they must agree; link instead of repeating.
-9. **Cut anything that does not change what gets built.** Length is not quality; a design that is 40% shorter with the same decisions is better.
-10. **Say what you would cut.** A good architect names the smallest viable version, not the most complete one.
-11. **Name the crash window between every pair of writes.** For each multi-step write, state what is left behind if the process dies at that point, and make the retry resume instead of re-running. The failure-window audit in `references/guardrails.md` has the rules.
-12. **Never state a third-party mechanism from memory.** Cite the doc and label it `[Verified]` or `[Unverified]` - webhook signing, token TTLs, quotas, and any header or scope named in passing. A hypothesis in a schema becomes a bug in every artifact derived from it.
+Open `references/guardrails.md` and apply its 12 writing rules before delivering: specific not generic, every number derived, every mechanism names its enforcement, every external call names its failure, every state has an owner, no TBD without an owner and date, decided vs assumed, one source of truth, cut what does not change the build, name the smallest viable cut, name every crash window, never state a third-party mechanism from memory.
 
 ### Final Gate
 

@@ -57,6 +57,7 @@ Emit `BUILD.md` beside the other artifacts. It is the file the build stage reads
 
 - **Stack and versions**: language, framework, database, runtime, package manager.
 - **Layout and boundaries**: the package/module structure and which layer owns what (from the design decision, not invented later).
+- **Frontend**: framework (React+Vite or Next.js), routes and screens, data fetching and state ownership, auth transport, component boundaries, env vars.
 - **Environment**: every env var and secret, with purpose and source, never values.
 - **Data**: migration tool, how to apply `schema.sql`, seed/fixture policy, rollback.
 - **API**: where `openapi.yaml` lives, auth scheme, error envelope, versioning, rate-limit store.
@@ -64,7 +65,7 @@ Emit `BUILD.md` beside the other artifacts. It is the file the build stage reads
 - **Commands**: install, build, test, run, lint. Exact commands, no placeholders.
 - **Exists vs stubbed**: what the design settles and what the build must still decide, with the owner.
 - **Acceptance tests**: the design's list, marked day-1 or later, with the check that proves each one.
-- **Build order**: which implementation skills run in what order, and what each consumes.
+- **Build order**: backend first with the samber skills, then frontend with the React/Vite or Next.js skills; say what each consumes.
 
 The build stage does not re-interview the user about architecture. If `BUILD.md` would leave a decision open, close it in the design first.
 

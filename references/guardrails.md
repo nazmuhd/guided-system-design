@@ -33,6 +33,23 @@ Open when: writing the blueprint (baseline) and before delivering (audits).
 ---
 
 
+## Output Quality Bar
+
+A design is only good if a competent engineer could start building from it without asking follow-up questions. Apply these rules to every section:
+
+1. **Be specific, never generic.** "Add a cache" is worthless; "cache meetup detail for 60s, invalidate on organizer edit" is a decision.
+2. **Every number has a derivation.** Do not state "5 QPS" without the DAU -> actions/day -> peak multiplier that produced it.
+3. **Every mechanism names its storage or enforcement.** Idempotency -> table. Dedupe -> unique key. Rate limit -> store and window. Counter -> invariant + reconciliation job.
+4. **Every external call names its failure mode.** Timeout, retry policy, duplicate handling, and what the user sees when it fails.
+5. **Every state has an owner and a trigger.** Who moves it, what event, and what happens if the event never arrives.
+6. **No `TBD` without an owner and a date.** "Undecided" is acceptable; "TBD" alone is not.
+7. **Distinguish decided, assumed, unknown.** Never present an assumption as a decision.
+8. **One source of truth per concept.** If two sections restate a rule, they must agree; link instead of repeating.
+9. **Cut anything that does not change what gets built.** Length is not quality; a design that is 40% shorter with the same decisions is better.
+10. **Say what you would cut.** A good architect names the smallest viable version, not the most complete one.
+11. **Name the crash window between every pair of writes.** For each multi-step write, state what is left behind if the process dies at that point, and make the retry resume instead of re-running. The failure-window audit in `references/guardrails.md` has the rules.
+12. **Never state a third-party mechanism from memory.** Cite the doc and label it `[Verified]` or `[Unverified]` - webhook signing, token TTLs, quotas, and any header or scope named in passing. A hypothesis in a schema becomes a bug in every artifact derived from it.
+
 ## The three audits
 
 Each one has caught defects that prose review missed.

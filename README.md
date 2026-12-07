@@ -2,14 +2,17 @@
 
 Stage 1 of a two-stage build: turn a rough product idea into a polished, implementation-ready system design, then stop.
 
-It interviews in plain language, then produces a blueprint with a data model, critical flows and crash windows, an API contract, a security and tenancy model, capacity math, scale triggers, a build order, acceptance tests, a red-team list and honest gate scores. It emits a handoff bundle — `DESIGN.md`, `schema.sql`, `openapi.yaml`, `BUILD.md`, ADRs — that the build stage consumes. It refuses to scaffold or write application code.
+It interviews in plain language, sharpens the idea, then produces a blueprint covering the Go backend (data model, flows, API, security, jobs, capacity) and the React/Vite or Next.js frontend contract (routes, state, data fetching, auth transport). It emits a handoff bundle — `DESIGN.md`, `schema.sql`, `openapi.yaml`, `BUILD.md`, ADRs — that both build stages consume. It refuses to scaffold or write application code.
 
-Stack scope: Go + Vite/React, or Next.js full-stack.
+Stack scope: Go backend with a React+Vite or Next.js frontend.
 
 ## Pipeline
 
-1. **This skill:** idea → design + handoff bundle.
-2. **Build stage:** the samber Golang skills for a Go backend, or the project's own Next.js tooling, implemented from `BUILD.md` and the artifacts without re-interviewing the user about architecture.
+1. **This skill:** idea → polished design + handoff bundle (Go backend and React/Vite or Next.js frontend contract).
+2. **Backend build:** the samber Golang skills, from `BUILD.md` and `schema.sql`.
+3. **Frontend build:** `vercel-react-best-practices`, `shadcn` and the project's React/Next.js tooling, from `openapi.yaml` and `DESIGN.md`.
+
+Neither build stage re-interviews the user about architecture.
 
 Skill selection belongs to the harness, so add one routing line to the project's `AGENTS.md` for reliability:
 

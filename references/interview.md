@@ -103,16 +103,16 @@ Baseline: A; add B or C for consumer apps; add D only for B2B; add E if other sy
 * **D) AI pipeline**
 * **E) Calendar invites (`.ics`)**
 
-**D2. Stack & Deployment** - what should this be built with? *(only these; the database is D3)*
-* **A) Next.js full-stack `[Recommended default]`:** one deployable, simplest to operate; app and API ship together. Deploy to a container host when the design needs long-lived streams (see Stack reality below).
-* **B) Go backend + Vite/React SPA:** two deployables; Go serves JSON, Vite builds the SPA. Choose it when the API must outlive the frontend, or the build should go through the samber Golang skills.
-* **C) Existing codebase (describe it):** must already be Next.js or Go + Vite/React.
+**D2. Stack & Deployment** - what should this be built with? *(the backend is Go in every option; the database is D3)*
+* **A) Go backend + React/Vite SPA `[Recommended default]`:** two deployables; Go serves JSON, Vite builds the SPA. Simplest path, and the backend build goes through the samber Golang skills.
+* **B) Go backend + Next.js frontend:** Go stays the API; Next.js adds SSR, routing and server components. Choose it when SEO or server-rendered first paint matters.
+* **C) Existing codebase (describe it):** must already be Go + React/Vite or Go + Next.js.
 
 **Stack reality - decide this at design time, not at build time:**
 
-- **Next.js:** a Route Handler can stream SSE with `ReadableStream` and `text/event-stream`; set `runtime = 'nodejs'` for anything that needs Node APIs. Serverless hosts cap a function's lifetime (route segment `maxDuration`), so a feature that holds one connection for minutes needs a container host (Fly, Render, a VM) or a separate realtime service. Behind nginx, disable proxy buffering for streams. `cookies()` is async (`const jar = await cookies()`), and cookies are set in Route Handlers or Server Actions, not during render.
+- **Next.js frontend:** a Route Handler can stream SSE with `ReadableStream` and `text/event-stream`; set `runtime = 'nodejs'` for anything that needs Node APIs. Serverless hosts cap a function's lifetime (route segment `maxDuration`), so a feature that holds one connection for minutes needs a container host (Fly, Render, a VM) or a separate realtime service. Behind nginx, disable proxy buffering for streams. `cookies()` is async (`const jar = await cookies()`), and cookies are set in Route Handlers or Server Actions, not during render. The Go API stays the source of truth; Next.js does not re-implement business rules.
 - **Go + Vite:** in production, serve both from one origin (reverse proxy, or the Go server serving the built SPA) so the HttpOnly session cookie stays first-party. In dev, proxy `/api` through Vite `server.proxy` with `changeOrigin: true` so cookies and SSE work without CORS. The SPA never reads the session cookie; it only calls the API.
-- **Either stack:** if the design needs WebSockets or long-lived SSE and the chosen host cannot hold them, that is a design constraint - name it in the blueprint instead of discovering it at deploy time.
+- **Either frontend:** if the design needs WebSockets or long-lived SSE and the chosen host cannot hold them, that is a design constraint - name it in the blueprint instead of discovering it at deploy time.
 
 **D3. Database** - what stores the data?
 * **A) Postgres `[Recommended default]`:** relational, strong constraints, RLS, and JSONB when you need it.

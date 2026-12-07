@@ -6,7 +6,7 @@ Maintenance contract. Runtime instructions live in `SKILL.md` and `references/`;
 
 Turn a rough product idea into an implementation-ready design, then stop. The skill owns the interview, the constraints, the blueprint, the artifacts and their validation. It does not own the build.
 
-This is stage 1 of a two-stage pipeline: the design and its artifacts are the input to the build stage (the samber Golang skills for a Go backend), which implements without re-interviewing the user about architecture.
+This is stage 1 of a two-stage pipeline. It designs both sides of a Go + React/Vite or Go + Next.js product, then hands off: the samber Golang skills implement the backend, the React/Next.js frontend skills implement the client, and neither re-interviews the user about architecture.
 
 ## Scope
 
@@ -16,6 +16,7 @@ In scope:
 - Scoping interview with plain-language options
 - Blueprint: architecture, data model, flows, API, security, reliability, capacity, triggers, build order, decision log, acceptance tests
 - Handoff artifacts, default when the design will be built: `DESIGN.md`, `schema.sql`, `openapi.yaml`, `BUILD.md`, ADRs, and their validators
+- Frontend contract: routes and screens, state ownership, data fetching, auth transport, error states, performance budget
 - Red-team list, self-check gaps, gate scores
 
 Out of scope:
@@ -26,13 +27,13 @@ Out of scope:
 ## Users And Trigger Context
 
 - Primary users: solo builders and small teams choosing an architecture, reviewing one, or cloning a product.
-- Common requests: "design X", "design X and then build it", "review this design", "build me a X clone", "is this schema right", "what breaks at scale".
+- Common requests: "design X", "design X and then build it", "design the full-stack app", "review this design", "build me a X clone", "is this schema right", "what breaks at scale".
 - Should not trigger for: "why does my effect run twice", "write the Go handler", "scaffold a Next.js app", "fix this bug".
 
 ## Runtime Contract
 
 - Required first actions: state the mode in one line; claim the design step even when the request also asks to build, and state the two-stage boundary; write Phase 0 (one sentence, actors, 3-5 assumptions, correction check); offer the fast-track shortcut.
-- Required outputs: blueprint or mode-specific findings, red-team list, self-check gaps, gate scores, one-line next step, and the handoff bundle (`DESIGN.md`, `schema.sql`, `openapi.yaml`, `BUILD.md`, ADRs) when the design will be built.
+- Required outputs: blueprint or mode-specific findings (backend and frontend contract), red-team list, self-check gaps, gate scores, one-line next step, and the handoff bundle (`DESIGN.md`, `schema.sql`, `openapi.yaml`, `BUILD.md`, ADRs) when the design will be built.
 - Non-negotiable constraints: server-side authorization per request; one named isolation enforcement point; idempotency on writes and webhooks; transactional outbox; PII lifecycle; backups with RPO/RTO; third-party facts labelled `[Verified: source]` or `[Unverified: ...]`.
 - Bundled files loaded at runtime: `references/interview.md`, `references/blueprint.md`, `references/guardrails.md`, `references/examples.md`, `references/handoff.md`, per the Reference map in `SKILL.md`.
 
@@ -92,6 +93,7 @@ Re-check this table when a stack major version changes, and delete any claim tha
 - Clone extraction still needs judgment about what defines the reference product.
 - References cost one tool read each; harnesses that cannot read bundled files degrade the design to the inline summaries.
 - Cost figures are estimates until checked against real bills.
+- Frontend implementation is out of scope by design: the design fixes routes, state, data fetching and the auth transport, then the React/Next.js skills write the code.
 - Skill selection belongs to the harness. A request that also says "scaffold" can pull implementation skills first; the description claims priority and a routing line in `AGENTS.md` is the reliable fix. Nothing in the skill can force its own selection.
 
 ## Maintenance Notes

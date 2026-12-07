@@ -13,12 +13,14 @@ In review and rescue modes, do not generate the full blueprint: produce the outp
 1. **Architecture Overview & Diagram**
    * High-level components (Client, Edge/CDN, API, Primary DB, Cache/Queue, Worker, External Services), data flow, and a **Mermaid** diagram (ASCII fallback).
    * Where the client runs, what holds its long-lived connections (SSE or WebSocket), where auth state lives, and which host can actually hold that connection (see Stack reality under D2).
+   * Client architecture for the React/Vite or Next.js frontend: routes and screens, state ownership (server vs client), data fetching, auth transport, error and loading states, and a performance budget.
 2. **Core Data Model & Lifecycle**
    * Key tables or collections, keys and references (relational or document model), critical indexes and constraints (e.g., unique composite indexes to prevent duplicates), entity lifecycles (states, legal transitions, who triggers each), money lifecycle (zero-price, refunds, partial refunds), plus retention, deletion, export, and backup/RPO/RTO. When D1 is A, write one line - "no money flow in v1" - and skip the money lifecycle instead of inventing one.
 3. **Critical Flows & Concurrency Handling**
    * Step-by-step sequence for the hardest 2-3 flows (login/session refresh, checkout with inventory lock, webhook idempotency, background fan-out, offline sync conflict resolution) and the exact concurrency mechanism used. For every external event, state timeout, duplicate, out-of-order and late-arrival behavior. When the event comes from a third-party product, take its signing scheme, retry policy and limits from the docs and label them `[Verified]` or `[Unverified]`. For every capacity or concurrency limit, name the component that enforces it (database constraint, queue, SFU, API) and the rule for late arrivals: what happens when the limit is hit, or when a hold is confirmed after it expired.
 4. **API Design & Conventions**
    * Core REST/RPC endpoints with methods, payloads, authn/authz rules, pagination, idempotency, error shape, and rate-limiting strategy. Cover every endpoint the design mentions (auth, admin, webhooks), and define 401/403/409 plus an error-code taxonomy.
+   * API client: types generated from `openapi.yaml`, error-envelope handling, and the retry and idempotency rules the frontend must honour.
 5. **Security, Tenancy & Privacy**
    * Isolation model, authorization model with a roles x resources permission matrix (who can read or write which fields), data classification, data residency, secrets, encryption, audit, and compliance obligations.
 6. **Reliability, Observability & SLOs**

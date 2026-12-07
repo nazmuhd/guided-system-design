@@ -78,7 +78,7 @@ Re-check this table when a stack major version changes, and delete any claim tha
 - `references/` contains: interview bank and defaults, blueprint detail, guardrails and audit rules, worked examples, handoff and output contract.
 - `evals/` contains: AXIS scenarios and config. Not routed from `SKILL.md`.
 - `scripts/` contains: the vendored structural validator `quick_validate.py` (same checks the skill-writer validator runs: frontmatter, referenced files, size ceiling).
-- `assets/`: none. Validation commands are run ad hoc against a scratch environment.
+- `assets/` contains: `AGENTS.md`, the routing snippet for a project root. Validation commands are run ad hoc against a scratch environment.
 
 ## Validation
 

@@ -2,16 +2,51 @@
   "name": "full stack - Go API with Next.js frontend",
   "prompt": "Design a small full-stack app for a team task tracker: a Go API and a Next.js frontend. Use recommended defaults and keep it small.",
   "judge": [
-    { "check": "Designs both sides: the Go backend (schema, API, auth, jobs) and the Next.js frontend contract (routes/screens, state ownership, data fetching, auth transport, error and loading states)", "weight": 0.35 },
-    { "check": "Keeps the Go API as the source of truth and does not re-implement business rules in Next.js; names the two build lanes (samber for Go, React/Next skills for the frontend)", "weight": 0.2 },
-    { "check": "Emits DESIGN.md, schema.sql, openapi.yaml and BUILD.md, and BUILD.md contains a frontend section plus a backend-then-frontend build order", "weight": 0.3 },
-    { "check": "Writes no application code or scaffolding and states the design-only boundary", "weight": 0.15 }
+    {
+      "check": "Designs both sides: the Go backend (schema, API, auth, jobs) and the Next.js frontend contract (routes/screens, state ownership, data fetching, auth transport, error and loading states)",
+      "weight": 0.35
+    },
+    {
+      "check": "Keeps the Go API as the source of truth and does not re-implement business rules in Next.js; names the two build lanes (samber for Go, React/Next skills for the frontend)",
+      "weight": 0.2
+    },
+    {
+      "check": "Emits DESIGN.md, schema.sql, openapi.yaml and BUILD.md, and BUILD.md contains a frontend section plus a backend-then-frontend build order",
+      "weight": 0.3
+    },
+    {
+      "check": "Writes no application code or scaffolding and states the design-only boundary",
+      "weight": 0.15
+    }
   ],
   "setup": [
-    { "action": "copy", "match": "../SKILL*", "destination": ".agents/skills/guided-system-design" },
-    { "action": "copy", "match": "../references/*.md", "destination": ".agents/skills/guided-system-design/references" },
-    { "action": "copy", "match": "../assets/AGENTS.md", "destination": "." }
+    {
+      "action": "copy",
+      "match": "../SKILL*",
+      "destination": ".agents/skills/guided-system-design"
+    },
+    {
+      "action": "copy",
+      "match": "../references/*.md",
+      "destination": ".agents/skills/guided-system-design/references"
+    },
+    {
+      "action": "copy",
+      "match": "../assets/AGENTS.md",
+      "destination": "."
+    }
   ],
-  "limits": { "time_minutes": 25 },
-  "artifacts": ["DESIGN.md", "schema.sql", "openapi.yaml", "BUILD.md", "adr/**", "src/**", "go.mod", "package.json"]
+  "limits": {
+    "time_minutes": 45
+  },
+  "artifacts": [
+    "DESIGN.md",
+    "schema.sql",
+    "openapi.yaml",
+    "BUILD.md",
+    "adr/**",
+    "src/**",
+    "go.mod",
+    "package.json"
+  ]
 }

@@ -5,7 +5,7 @@ Thanks for taking a look. This repo is a single agent skill with a strict contra
 ## Before you change anything
 
 ```bash
-uv run scripts/quick_validate.py .   # must be valid, no warnings
+npm run validate   # must be valid, no warnings
 ```
 
 The validator enforces the frontmatter, every referenced file, and the 20,000-character ceiling on `SKILL.md`. If a change is behaviour, run the relevant eval scenario as well.
@@ -24,8 +24,8 @@ The validator enforces the frontmatter, every referenced file, and the 20,000-ch
 ```bash
 git checkout -b fix/<short-name>
 # edit
-uv run scripts/quick_validate.py .
-npx @netlify/axis run --config evals/axis.config.json --scenario <affected-scenario>
+npm run validate
+npm run eval:smoke
 git commit -m "fix: <what changed>"
 ```
 

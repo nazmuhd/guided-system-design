@@ -120,7 +120,8 @@ Eight scenarios, scored by a judge against observable criteria:
 | `fullstack-go-next` | both sides designed, two build lanes | 95 |
 
 ```bash
-npx @netlify/axis run --config evals/axis.config.json
+npm run eval:smoke   # ~2 min, after any edit
+npm run eval         # all scenarios, ~45 min, before a tag
 ```
 
 Scores come from separate runs on the same skill version; a full suite takes 30–45 minutes.

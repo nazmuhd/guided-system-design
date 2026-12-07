@@ -1,0 +1,14 @@
+{
+  "name": "guided-system-design",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Agent skill: turn a rough product idea into an implementation-ready system design",
+  "license": "MIT",
+  "scripts": {
+    "validate": "uv run scripts/quick_validate.py .",
+    "eval:smoke": "npx @netlify/axis run --config evals/axis.config.json --scenario skill-loads,frontend-only --concurrency 1",
+    "eval": "npx @netlify/axis run --config evals/axis.config.json --concurrency 2",
+    "eval:baseline": "npx @netlify/axis run --config evals/axis.config.json --compare-baseline",
+    "eval:report": "npx @netlify/axis reports latest --config evals/axis.config.json --html"
+  }
+}

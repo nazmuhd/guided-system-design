@@ -1,12 +1,21 @@
 # Running the evals
 
-Runtime skill evals use AXIS with **opencode** as the agent under test. Run from the repository root:
+Runtime skill evals use AXIS with **opencode** as the agent under test.
 
-```bash
-npx @netlify/axis run --config evals/axis.config.json
-npx @netlify/axis reports latest --config evals/axis.config.json --html
-npx @netlify/axis run --config evals/axis.config.json --compare-baseline
-```
+## Workflow
+
+| When | Command | Cost |
+|---|---|---|
+| after any edit to `SKILL.md` or a description | `npm run eval:smoke` | ~2 minutes |
+| before a version tag | `npm run eval` (all scenarios) | ~45 minutes |
+| compare against the recorded baseline | `npm run eval:baseline` | ~45 minutes |
+| read a report | `npm run eval:report` | instant |
+
+Record the full-run scores in `CHANGELOG.md` for that version. That entry is the baseline the next change is compared against.
+
+There is deliberately no CI: GitHub runners have no opencode auth, so a workflow would need secrets and paid runtime. Manual and documented is the honest option for a skill repo.
+
+## Setup detail
 
 AXIS isolates `HOME` and does not inject skills for the opencode adapter, so every scenario copies the runtime files into the workspace path opencode scans (`.agents/skills/`):
 
@@ -17,7 +26,11 @@ AXIS isolates `HOME` and does not inject skills for the opencode adapter, so eve
 ]
 ```
 
-`skill-loads` is the smoke test: it proves opencode discovers the skill and quotes it before any design run is trusted. Every scenario also copies `assets/AGENTS.md` to the workspace root, because skill selection belongs to the harness: without the routing line, a prompt about Stripe can pull a Stripe planner instead of this skill (observed once).
+Every scenario also copies `assets/AGENTS.md` to the workspace root, because skill selection belongs to the harness: without the routing line, a prompt about Stripe can pull a Stripe planner instead of this skill (observed once).
+
+`skill-loads` is the smoke test: it proves opencode discovers the skill and quotes it before any design run is trusted.
+
+## Scenarios
 
 | Scenario | Guards |
 |---|---|
@@ -26,13 +39,13 @@ AXIS isolates `HOME` and does not inject skills for the opencode adapter, so eve
 | `vendor-facts-calendar` | third-party facts labelled, push-channel expiry, sync-token invalidation, slot concurrency |
 | `vendor-facts-billing` | webhook idempotency, money lifecycle, local mirror and reconciliation |
 | `clone-extraction-zoom` | clone extraction, room-code guessing, capacity owner, anti-scope |
+| `design-only-handoff` | stage-1 scope: design runs, bundle is emitted, build is handed off, no code written |
 | `frontend-only` | negative trigger: a React performance request must not load the design skill |
 | `fullstack-go-next` | both sides designed: Go API + Next.js contract, two build lanes, frontend section in BUILD.md |
-| `design-only-handoff` | stage-1 scope: design runs, bundle is emitted, build is handed off, no code written |
 
-Adoption gate for a skill change:
+## Adoption gate
 
-1. Structural validation passes with no size warning.
+1. `npm run validate` passes with no warnings.
 2. No critical dimension regresses: trigger precision, artifact minimality, runtime concision, progressive disclosure, validation.
 3. The scenario that motivated the change improves.
 
